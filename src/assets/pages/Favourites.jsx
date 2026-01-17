@@ -1,44 +1,48 @@
 import { IoIosContact } from "react-icons/io";
 import { FaPhone } from "react-icons/fa6";
 import { FaAddressCard } from "react-icons/fa";
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
 
 const Favourites = () => {
-  const [favslists,setFavslists]=useState([])
-  const handlefavlist=()=>{
-    let favour=JSON.parse(localStorage.getItem('favourites'))
-    setFavslists(favour)
-  }
+  const [favslists, setFavslists] = useState([]);
 
-  useEffect(()=>{
-    handlefavlist()
-  },[])
+  useEffect(() => {
+    const favs = JSON.parse(localStorage.getItem("favourites")) || [];
+    setFavslists(favs);
+  }, []);
+
   return (
-   <div className="min-h-screen bg-gradient-to-r from-sky-200 to-sky-400">
-      <h1 className='text-center font-bold text-3xl pt-10 text-red-500'>Favourite List</h1>
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-6 p-5'>
+    <div className="min-h-screen bg-gradient-to-r from-sky-200 to-sky-400">
+      <h1 className="text-center font-bold text-3xl pt-10 text-red-500">
+        Favourite List
+      </h1>
 
-      {
-
-        favslists?.map((favslist,index)=>(
-          <div className='bg-sky-100 shadow-lg rounded-xl p-5 hover:scale-105 transition-transform duration-300' key={index}>
-                      <div className='flex items-center gap-3 mb-3 text-2xl font-semibold text-gray-800'>
-                        <IoIosContact className='text-sky-500' /> {favslist.name}
-                      </div>
-                      <div className='flex items-center gap-3 mb-2 text-gray-700'>
-                        <FaPhone className='text-green-500' /> {favslist.number}
-                      </div>
-                      <div className='flex items-center gap-3 mb-4 text-gray-700'>
-                        <FaAddressCard className='text-purple-500' /> {favslist.address}
-                      </div>
-                    
-                    </div>
-        ))
-      }
+      {favslists.length === 0 ? (
+        <p className="text-center mt-20 text-gray-600">
+          No favourite contacts yet ❤️
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-5">
+          {favslists.map((f) => (
+            <div
+              key={f.id}
+              className="bg-white shadow-lg rounded-xl p-5"
+            >
+              <div className="flex items-center gap-3 text-xl font-semibold">
+                <IoIosContact className="text-sky-500" /> {f.name}
               </div>
-
+              <p className="flex items-center gap-2">
+                <FaPhone className="text-green-500" /> {f.number}
+              </p>
+              <p className="flex items-center gap-2">
+                <FaAddressCard className="text-purple-500" /> {f.address}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
-  )
-}
+  );
+};
 
-export default Favourites
+export default Favourites;

@@ -1,24 +1,25 @@
-import React, { useState } from 'react'
+import { useState } from "react";
 
-const Search = ({onsearch}) => {
-    const [inputvalue,setInputvalue]=useState('')
-    const handleinput=(e)=>{
-        const newvalue=e.target.value
-        setInputvalue(newvalue)
-        onsearch(newvalue)
-    }
+const Search = ({ onsearch }) => {
+  const [inputvalue, setInputvalue] = useState("");
+
+  const handleInput = (e) => {
+    const value = e.target.value;
+    setInputvalue(value);
+    onsearch(value);
+  };
 
   return (
-      <div className="w-[100%] flex justify-center pt-10 bg-gray-100 bg-gradient-to-r from-sky-200 to-sky-400">
-        <input
-          onChange={handleinput}
-          value={inputvalue}
-          className="bg-sky-100 w-[60%] p-5 rounded-xl h-10"
-          type="text"
-          placeholder="search for contacts"
-        />
+    <div className="w-full flex justify-center pt-10 bg-gradient-to-r from-sky-200 to-sky-400">
+      <input
+        value={inputvalue}
+        onChange={handleInput}
+        className="bg-white w-[60%] p-4 h-12 rounded-2xl shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500"
+        type="text"
+        placeholder="Search contacts by name or number..."
+      />
     </div>
-  )
-}
+  );
+};
 
-export default Search
+export default Search;
